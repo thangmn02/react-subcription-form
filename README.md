@@ -1,73 +1,47 @@
-# React + TypeScript + Vite
+# React Subcription form
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-Currently, two official plugins are available:
+## Conventional commit
+CETE-1234 feat: allow provided config object to extend other configs
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- feat: introduces a new feature to the codebase. 
+- fix: Patches a bug in the codebase.
+- perf: Improves performance of the code without changing functionality.
+- refactor: Code changes that neither fix a bug nor add a feature.
+- style: Code style changes that do not affect logic code.
+- test: experiment some feature, feature flag ...
+- build: Changes that affect the build system, dependencies, or external tooling:
+- chore: relative to server configs, deployments, scripts
+- docs: Changes to documentation only.
+- merge: A merge commit generated when branches are merged.
 
-## React Compiler
+## Branch
+- main or master: stable branch. For Production
+- develop or dev: unstable branch, used for development, can be reset anytime with an announcement
+unstable branch, used for development, can be reset anytime with an announcement
+- staging or uat: for QC test
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Gitflow workflow
+1. create a new branch from target branch (main)
+```bash
+# create new branch
+$ git checkout main
+$ git pull
+$ git checkout -b subform-1234-shipping-form
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+2. push code on my branch
+```bash
+$ git add .
+$ git commit -m "message"
+$ git push
+```
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+3. create Pull Request (PR) or Merge Request (MR)
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+1. Go to github repository
+2. click "New pull request"
+3. Choose target branch and your branch
+4. Click create pull request
 ```
