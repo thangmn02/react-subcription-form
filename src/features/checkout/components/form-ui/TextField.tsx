@@ -4,19 +4,20 @@ import { useFormContext, Controller } from 'react-hook-form';
 type RHFTextFieldProps = TextFieldProps & { name: string };
 
 export default function RHFTextField({ name, ...other }: RHFTextFieldProps) {
-  const { control } = useFormContext();
+  const { control, formState: { errors } } = useFormContext();
 
   return (
     <Controller
       name={name}
       control={control}
-      render={({ field, fieldState: { error } }) => (
+      render={({ field }) => (
         <TextField
           {...field}
+          id={name}
+          variant="outlined"
           fullWidth
-          variant="standard"
-          error={!!error}
-          helperText={error?.message}
+          error={!!errors[name]} 
+          helperText={errors[name]?.message as string} 
           {...other}
         />
       )}
