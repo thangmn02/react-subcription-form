@@ -22,6 +22,16 @@ const defaultValues: ICheckoutForm = {
   expDate: '',
   cvv: '',
 };
+
+function getStepContent(step: number) {
+  switch (step) {
+    case 0: return <AddressForm />;
+    case 1: return <PaymentForm />;
+    case 2: return <Review />;
+    default: return <Typography>Unknown step</Typography>;
+  }
+}
+
 export default function Checkout() {
   const [activeStep, setActiveStep] = useState(0);
 
@@ -51,15 +61,6 @@ export default function Checkout() {
     console.log('Dữ liệu cuối cùng để gửi API:', data);
     setActiveStep(steps.length); 
   };
-
-  function getStepContent(step: number) {
-    switch (step) {
-      case 0: return <AddressForm />;
-      case 1: return <PaymentForm />;
-      case 2: return <Review />;
-      default: return <Typography>Unknown step</Typography>;
-    }
-  }
 
   return (
     <div className="min-h-screen p-6 bg-gray-100 flex justify-center items-start pt-10">
